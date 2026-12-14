@@ -12,6 +12,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.models import Comparison, ComparisonResult, Dataset, Document, Passage
+from app.automatic_checks import automatic_checks
 from app.provider import ProviderError
 from app.retrieval import cosine
 
@@ -144,12 +145,17 @@ def create_router(engine, settings, get_encoder, provider):
             if not comparison:
                 raise HTTPException(404, "Comparison not found.")
             results = db.scalars(select(ComparisonResult).where(ComparisonResult.comparison_id == comparison.id).order_by(ComparisonResult.case_id, ComparisonResult.variant)).all()
+            dataset = db.get(Dataset, comparison.dataset_id)
+            cases_by_id = {c["id"]: c for c in dataset.cases}
             output = io.StringIO(newline="")
             writer = csv.writer(output)
-            writer.writerow(["case_id", "variant", "status", "retrieval_ms", "model_ms", "input_tokens", "output_tokens", "correctness", "faithfulness", "abstention"])
+            writer.writerow(["case_id", "variant", "status", "retrieval_ms", "model_ms", "input_tokens", "output_tokens", "correctness", "faithfulness", "abstention", "checks_version", "expected_wording_signal", "expected_wording_detail", "citation_signal", "citation_detail", "uncertainty_signal", "uncertainty_detail"])
             for result in results:
                 review = result.review or {}
-                writer.writerow([result.case_id, result.variant, result.status, result.retrieval_ms, result.model_ms, result.input_tokens, result.output_tokens, review.get("correctness", "unreviewed"), review.get("faithfulness", "unreviewed"), review.get("abstention", "unreviewed")])
+                auto = automatic_checks(cases_by_id[result.case_id], result.status, result.answer, result.evidence, review)
+                checks = {c["name"]: c for c in auto["checks"]}
+                fields = [value for name in ("Expected wording", "Citation IDs", "Uncertainty wording") for value in (checks.get(name, {}).get("status", "not_available"), checks.get(name, {}).get("detail", ""))]
+                writer.writerow([result.case_id, result.variant, result.status, result.retrieval_ms, result.model_ms, result.input_tokens, result.output_tokens, review.get("correctness", "unreviewed"), review.get("faithfulness", "unreviewed"), review.get("abstention", "unreviewed"), auto["version"], *fields])
             output.seek(0)
             return StreamingResponse(iter([output.getvalue()]), media_type="text/csv", headers={"Content-Disposition": "attachment; filename=evalforge-comparison.csv"})
 
@@ -175,7 +181,8 @@ def dataset_response(dataset):
 def comparison_response(db, comparison):
     results = db.scalars(select(ComparisonResult).where(ComparisonResult.comparison_id == comparison.id).order_by(ComparisonResult.case_id, ComparisonResult.variant)).all()
     dataset = db.get(Dataset, comparison.dataset_id)
-    items = [{"id": r.id, "case_id": r.case_id, "variant": r.variant, "status": r.status, "answer": r.answer, "error": r.error, "evidence": r.evidence, "messages": r.messages, "retrieval_ms": r.retrieval_ms, "model_ms": r.model_ms, "input_tokens": r.input_tokens, "output_tokens": r.output_tokens, "review": r.review} for r in results]
+    cases_by_id = {c["id"]: c for c in dataset.cases}
+    items = [{"automatic_checks": automatic_checks(cases_by_id[r.case_id], r.status, r.answer, r.evidence, r.review), "id": r.id, "case_id": r.case_id, "variant": r.variant, "status": r.status, "answer": r.answer, "error": r.error, "evidence": r.evidence, "messages": r.messages, "retrieval_ms": r.retrieval_ms, "model_ms": r.model_ms, "input_tokens": r.input_tokens, "output_tokens": r.output_tokens, "review": r.review} for r in results]
     pairs = {case["id"]: {} for case in dataset.cases if case["split"] == comparison.config["split"]}
     for item in items:
         pairs[item["case_id"]][item["variant"]] = item

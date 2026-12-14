@@ -1,6 +1,7 @@
 export type Review = {correctness: string; faithfulness: string; abstention: string; notes: string};
 export type Evidence = {id: string; section: string; text: string; start_offset: number; end_offset: number; score: number};
-export type Result = {id:string; case_id:string; variant:string; status:string; answer:string|null; error:string|null; evidence:Evidence[]; messages:{role:string;content:string}[]; model_ms:number; input_tokens:number|null; output_tokens:number|null; review:Review|null};
+export type AutomaticChecks = {version:string; checks:{name:string;status:string;detail:string}[]; review_comparison:{manual:string;signal:string;detail:string}|null};
+export type Result = {automatic_checks:AutomaticChecks; id:string; case_id:string; variant:string; status:string; answer:string|null; error:string|null; evidence:Evidence[]; messages:{role:string;content:string}[]; model_ms:number; input_tokens:number|null; output_tokens:number|null; review:Review|null};
 export type TestCase = {id:string;question:string;expected_answer:string;answerable:boolean;expected_sources:string[];split:'development'|'held_out'};
 export type Dataset = {id:string;name:string;document_id:string;cases:TestCase[]};
 export type Comparison = {id:string;dataset_id:string;status:string;config:Record<string, unknown>;cases:TestCase[];summary:{cases:number;paired_successful_cases:number;failed_calls:number;unreviewed_successful_calls:number;missing_results:number};results:Result[]};
