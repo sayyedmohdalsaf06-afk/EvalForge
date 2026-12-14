@@ -123,3 +123,22 @@ Use the returned dataset ID with `POST /comparisons`:
 ```
 
 This creates two real provider calls and may use quota. Inspect each result's `status`, `answer`, `evidence` and `messages`; a failed call is not a wrong answer. Copy the comparison ID to `GET /comparisons/{comparison_id}` to reload it. To review an answer, copy its result ID into `PUT /comparison-results/{result_id}/review` and submit, for example, `{"correctness":"pass","faithfulness":"pass","abstention":"unreviewed","notes":"Supported by the hold rule."}`. These are manual judgments, not automatic scores.
+
+## Local evaluation workspace
+
+The frontend provides a local interface for importing documents, asking questions, creating evaluation datasets, comparing prompts, reviewing results, and exporting CSV files. It uses the existing backend and database; it does not need a separate API key.
+
+1. Start the database and backend using the setup instructions above. The backend must be running at `http://127.0.0.1:8000`.
+2. In a separate terminal, from the repository root:
+
+   ```sh
+   cd frontend
+   npm install
+   npm run dev
+   ```
+
+3. Open `http://127.0.0.1:5173`. Keep both terminals open while using the app.
+
+In **Documents**, import Markdown or open a previously imported document by ID. In **Test datasets**, create a set of cases or open an existing dataset by ID. In **Comparisons**, choose a split and two prompts, then run, review, and export the comparison. The IDs of the most recently selected items are saved in the current browser; the underlying data remains in the backend database. Running a comparison makes two model calls per case and can take some time.
+
+To check the frontend production build, run `npm run build` from `frontend/`. The development server proxies `/api` to the local backend; the built files require a server configured with the same proxy to communicate with it.
