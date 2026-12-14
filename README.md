@@ -80,3 +80,46 @@ The response contains the attempt `id`, saved passages, exact model messages, st
 Run isolated tests from `backend/` with `python -m pytest -q`. Tests use a disposable in-memory SQLite database and deterministic test-only embeddings/provider; they do not verify PostgreSQL, the real embedding model or live Groq.
 
 The local MVP has no login. Keep the server bound to localhost and do not expose it publicly. Changing `POSTGRES_PASSWORD` later does not automatically change the password in an existing database volume.
+
+## Early evaluation workflow
+
+The backend also supports immutable test datasets, synchronous A/B prompt comparisons and manual reviews. Create a dataset with `POST /datasets`, including a document ID and cases with stable IDs, expected answers, answerability labels, source locations and a `development` or `held_out` split. Start `POST /comparisons` with that dataset, a split, two prompts and `top_k`. For each case, retrieval happens once and both variants receive the same passages in the same order; only the system prompt changes. The expected answer is never included in the model request. The endpoint runs up to two provider calls per selected case and alternates variant order; check provider quotas before using it. Completed results, failures, evidence, exact messages and model timing are saved.
+
+Use `GET /comparisons/{id}` to reopen a comparison and `PUT /comparison-results/{id}/review` to save independent correctness, faithfulness and abstention judgments. The summary reports paired successful cases, failed calls, missing results and successful results with no judgments; it does not calculate quality scores. A completed comparison means processing finished, not that every call succeeded. A server interruption can leave a comparison marked `running` with partial results. There is no background queue or resume yet.
+
+After updating an existing setup, run `alembic upgrade head` from `backend/` before starting the server. The first slice's document and question endpoints remain available. A redacted metrics CSV is available at `GET /comparisons/{id}/export`; it omits prompts, questions, passages, answers and review notes. Dataset CSV import, automatic evidence scoring, a comparison interface and full retry handling are not implemented yet. For prompt comparisons, use prompts that both require citations and abstention when the evidence is insufficient.
+
+### Try one comparison in the API docs
+
+First import a document using `POST /documents` as described above. Take the returned document ID and submit this example to `POST /datasets`:
+
+```json
+{
+  "name": "Seat hold example",
+  "document_id": "PASTE_DOCUMENT_ID",
+  "cases": [
+    {
+      "id": "hold-default",
+      "question": "How long is a seat held?",
+      "expected_answer": "Five minutes by default, limited by the workshop start time.",
+      "answerable": true,
+      "expected_sources": ["Seat holds"],
+      "split": "development"
+    }
+  ]
+}
+```
+
+Use the returned dataset ID with `POST /comparisons`:
+
+```json
+{
+  "dataset_id": "PASTE_DATASET_ID",
+  "split": "development",
+  "prompt_a": "Answer using only the provided passages. Cite passage IDs. If the evidence is insufficient, say you do not know.",
+  "prompt_b": "Use only the supplied passages. Cite sources and admit when the answer is unavailable.",
+  "top_k": 3
+}
+```
+
+This creates two real provider calls and may use quota. Inspect each result's `status`, `answer`, `evidence` and `messages`; a failed call is not a wrong answer. Copy the comparison ID to `GET /comparisons/{comparison_id}` to reload it. To review an answer, copy its result ID into `PUT /comparison-results/{result_id}/review` and submit, for example, `{"correctness":"pass","faithfulness":"pass","abstention":"unreviewed","notes":"Supported by the hold rule."}`. These are manual judgments, not automatic scores.

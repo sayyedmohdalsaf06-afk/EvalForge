@@ -11,6 +11,7 @@ from sqlalchemy import create_engine, select
 from sqlalchemy.orm import Session
 
 from app.config import Settings
+from app.evaluations import create_router
 from app.models import Attempt, Document, Passage
 from app.provider import GroqProvider, ProviderError
 from app.retrieval import CHUNK_SIZE, OVERLAP, SentenceEncoder, cosine, split_markdown
@@ -115,6 +116,7 @@ def create_app(settings=None, engine=None, encoder=None, provider=None):
                 raise HTTPException(404, "Attempt not found.")
             return serialize(attempt)
 
+    app.include_router(create_router(engine, settings, get_encoder, app.state.provider))
     return app
 
 
