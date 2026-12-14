@@ -51,3 +51,26 @@ def test_validation_of_duplicate_ids_and_split():
         assert client.post("/datasets", json={"name": "test", "document_id": document["id"], "cases": [case, case]}).status_code == 422
         dataset = client.post("/datasets", json={"name": "test", "document_id": document["id"], "cases": [case]}).json()
         assert client.post("/comparisons", json={"dataset_id": dataset["id"], "split": "held_out", "prompt_a": "a", "prompt_b": "b"}).status_code == 422
+
+
+def test_held_out_comparison_and_export_exclude_development_cases():
+    import csv
+    import io
+
+    with make_client(FixtureProvider()) as client:
+        document = client.post("/documents", json={"filename": "rules.md", "content": "A hold lasts five minutes."}).json()
+        common = {"expected_answer": "Five minutes.", "answerable": True}
+        cases = [
+            {**common, "id": "practice", "question": "Hold duration?", "split": "development"},
+            {**common, "id": "final", "question": "How long is my hold?", "split": "held_out"},
+        ]
+        dataset = client.post("/datasets", json={"name": "Split check", "document_id": document["id"], "cases": cases}).json()
+        response = client.post("/comparisons", json={"dataset_id": dataset["id"], "split": "held_out", "prompt_a": "A", "prompt_b": "B"})
+        assert response.status_code == 201
+        comparison = response.json()
+        assert [case["id"] for case in comparison["cases"]] == ["final"]
+        path = "/comparisons/" + comparison["id"]
+        assert client.get(path).json()["summary"]["paired_successful_cases"] == 1
+        export = client.get(path + "/export")
+        rows = list(csv.DictReader(io.StringIO(export.text)))
+        assert [(row["case_id"], row["variant"]) for row in rows] == [("final", "A"), ("final", "B")]
