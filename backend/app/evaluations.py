@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session
 
 from app.models import Comparison, ComparisonResult, Dataset, Document, Passage
 from app.automatic_checks import automatic_checks
+from app.ai_reviewer import suggest
 from app.provider import ProviderError
 from app.retrieval import cosine
 
@@ -149,15 +150,38 @@ def create_router(engine, settings, get_encoder, provider):
             cases_by_id = {c["id"]: c for c in dataset.cases}
             output = io.StringIO(newline="")
             writer = csv.writer(output)
-            writer.writerow(["case_id", "variant", "status", "retrieval_ms", "model_ms", "input_tokens", "output_tokens", "correctness", "faithfulness", "abstention", "checks_version", "expected_wording_signal", "expected_wording_detail", "citation_signal", "citation_detail", "uncertainty_signal", "uncertainty_detail"])
+            writer.writerow(["case_id", "variant", "status", "retrieval_ms", "model_ms", "input_tokens", "output_tokens", "correctness", "faithfulness", "abstention", "checks_version", "expected_wording_signal", "expected_wording_detail", "citation_signal", "citation_detail", "uncertainty_signal", "uncertainty_detail", "ai_reviewer_version", "ai_reviewer_model", "ai_correctness", "ai_faithfulness", "ai_abstention"])
             for result in results:
                 review = result.review or {}
                 auto = automatic_checks(cases_by_id[result.case_id], result.status, result.answer, result.evidence, review)
                 checks = {c["name"]: c for c in auto["checks"]}
                 fields = [value for name in ("Expected wording", "Citation IDs", "Uncertainty wording") for value in (checks.get(name, {}).get("status", "not_available"), checks.get(name, {}).get("detail", ""))]
-                writer.writerow([result.case_id, result.variant, result.status, result.retrieval_ms, result.model_ms, result.input_tokens, result.output_tokens, review.get("correctness", "unreviewed"), review.get("faithfulness", "unreviewed"), review.get("abstention", "unreviewed"), auto["version"], *fields])
+                suggestion = result.ai_review or {}
+                grades = [suggestion.get("findings", {}).get(key, {}).get("grade", "") for key in ("correctness", "faithfulness", "abstention")]
+                writer.writerow([result.case_id, result.variant, result.status, result.retrieval_ms, result.model_ms, result.input_tokens, result.output_tokens, review.get("correctness", "unreviewed"), review.get("faithfulness", "unreviewed"), review.get("abstention", "unreviewed"), auto["version"], *fields, suggestion.get("version", ""), suggestion.get("model", ""), *grades])
             output.seek(0)
             return StreamingResponse(iter([output.getvalue()]), media_type="text/csv", headers={"Content-Disposition": "attachment; filename=evalforge-comparison.csv"})
+
+    @router.post("/comparison-results/{result_id}/ai-review")
+    def suggest_review(result_id: str):
+        with Session(engine) as db:
+            result = db.get(ComparisonResult, result_id, with_for_update=True)
+            if result is None:
+                raise HTTPException(404, "Result not found.")
+            if result.ai_review:
+                return result.ai_review
+            if result.status != "completed" or not (result.answer or "").strip():
+                raise HTTPException(409, "A completed answer is required.")
+            comparison = db.get(Comparison, result.comparison_id)
+            dataset = db.get(Dataset, comparison.dataset_id)
+            case = next(case for case in dataset.cases if case["id"] == result.case_id)
+            try:
+                suggestion = suggest(provider, settings.groq_model, case, result)
+            except ProviderError as exc:
+                raise HTTPException(502, str(exc)) from None
+            result.ai_review = suggestion
+            db.commit()
+            return suggestion
 
     @router.put("/comparison-results/{result_id}/review")
     def review_result(result_id: str, body: ReviewInput):
@@ -182,7 +206,7 @@ def comparison_response(db, comparison):
     results = db.scalars(select(ComparisonResult).where(ComparisonResult.comparison_id == comparison.id).order_by(ComparisonResult.case_id, ComparisonResult.variant)).all()
     dataset = db.get(Dataset, comparison.dataset_id)
     cases_by_id = {c["id"]: c for c in dataset.cases}
-    items = [{"automatic_checks": automatic_checks(cases_by_id[r.case_id], r.status, r.answer, r.evidence, r.review), "id": r.id, "case_id": r.case_id, "variant": r.variant, "status": r.status, "answer": r.answer, "error": r.error, "evidence": r.evidence, "messages": r.messages, "retrieval_ms": r.retrieval_ms, "model_ms": r.model_ms, "input_tokens": r.input_tokens, "output_tokens": r.output_tokens, "review": r.review} for r in results]
+    items = [{"ai_review": r.ai_review, "automatic_checks": automatic_checks(cases_by_id[r.case_id], r.status, r.answer, r.evidence, r.review), "id": r.id, "case_id": r.case_id, "variant": r.variant, "status": r.status, "answer": r.answer, "error": r.error, "evidence": r.evidence, "messages": r.messages, "retrieval_ms": r.retrieval_ms, "model_ms": r.model_ms, "input_tokens": r.input_tokens, "output_tokens": r.output_tokens, "review": r.review} for r in results]
     pairs = {case["id"]: {} for case in dataset.cases if case["split"] == comparison.config["split"]}
     for item in items:
         pairs[item["case_id"]][item["variant"]] = item

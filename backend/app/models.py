@@ -97,3 +97,4 @@ class ComparisonResult(Base):
     input_tokens: Mapped[int | None] = mapped_column(Integer, nullable=True)
     output_tokens: Mapped[int | None] = mapped_column(Integer, nullable=True)
     review: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    ai_review: Mapped[dict | None] = mapped_column(JSON, nullable=True)
