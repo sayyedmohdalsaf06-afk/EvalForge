@@ -4,8 +4,6 @@ EvalForge is a local evaluation workspace for document-based AI assistants. Give
 
 **Project status:** Working single-user MVP. The library-policy walkthrough exercised document import, saved questions, paired comparisons, manual and AI review, and CSV export. In a separate deliberate-error run, Prompt B answered “ten books” where the policy allowed five. The AI reviewer identified the contradiction and suggested failing both correctness and faithfulness.
 
-[Learning handbook](docs/LEARNING_HANDBOOK.md) · [Interview questions and sample answers](docs/INTERVIEW_QUESTIONS.md)
-
 ## Run locally on macOS
 
 Install Git, Docker Desktop with Compose, Python 3.12 or 3.13, and Node.js 24 with npm. Start Docker Desktop. From a fresh checkout:
