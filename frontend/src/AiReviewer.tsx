@@ -2,15 +2,15 @@ import {useState} from 'react';
 import {post} from './api';
 import type {Result, Suggestion} from './api';
 
-export function AiReviewer({result}: {result: Result}) {
-  const [suggestion, setSuggestion] = useState(result.ai_review);
+export function AiReviewer({result, busy, onSuggestion}: {result: Result; busy:boolean; onSuggestion:(value:Suggestion)=>void}) {
+  const suggestion = result.ai_review;
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   async function run() {
     setLoading(true);
     setError('');
     try {
-      setSuggestion(await post<Suggestion>(`/comparison-results/${result.id}/ai-review`, {}));
+      onSuggestion(await post<Suggestion>(`/comparison-results/${result.id}/ai-review`, {}));
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to get a suggestion.');
     } finally {
@@ -32,7 +32,7 @@ export function AiReviewer({result}: {result: Result}) {
       })}
     </> : <>
       <p>Send this question, answer, expected answer and evidence to Groq for one suggested review.</p>
-      <button className="secondary" disabled={loading} onClick={run}>
+      <button className="secondary" disabled={loading || busy} onClick={run}>
         {loading ? 'Reviewing…' : 'Suggest grades'}
       </button>
     </>}

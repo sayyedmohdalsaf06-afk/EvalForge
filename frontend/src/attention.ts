@@ -2,6 +2,7 @@ import type {Comparison, Result, TestCase} from './api';
 
 export function needsAttention(result: Result | undefined): boolean {
   if (!result || result.status !== 'completed') return true;
+  if (Object.values(result.ai_review?.findings ?? {}).some(finding => finding.grade === "fail" || finding.grade === "inconclusive")) return true;
   return result.automatic_checks.checks.some(check => check.status === 'attention');
 }
 
