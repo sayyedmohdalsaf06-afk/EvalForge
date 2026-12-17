@@ -15,9 +15,9 @@ These are small historical observations. The CSV does not record the model, comp
 
 The backend passes 14 tests, including an isolated PostgreSQL active-worker and abandoned-run check. The frontend passes four tests and builds for production. Alembic upgraded to 0003, downgraded to base and upgraded to 0003 on PostgreSQL 16 with pgvector. These results do not include a live provider call.
 
-The 30 SlotSync labels await human verification. New model latency, end-to-end latency, token usage, correctness, faithfulness, abstention and failure rates are pending. The development and held-out benchmark scripts provide a way to collect these measurements with a configured provider.
+The 30 SlotSync labels await human verification. Development latency, token usage and failure measurements are recorded below. Human correctness, faithfulness and abstention judgments and complete held-out results remain pending.
 
-The current production ranking remains Python cosine similarity. The SQL ranking microbenchmark is provided for investigation. A production change requires reproducible results demonstrating the tradeoff on representative documents. Prompt and token-efficiency experiments also remain pending.
+The current production ranking remains Python cosine similarity. The SQL ranking microbenchmark is provided for investigation. A production change requires reproducible results demonstrating the tradeoff on representative documents. The development prompt and token-efficiency experiment is recorded below.
 
 [Reproduction](BENCHMARKS.md) · [Saved results](demo/results.csv)
 
@@ -64,7 +64,7 @@ The uploaded development answers received an assistant review against the expect
 
 A second paced development comparison used the baseline instruction for A and a shorter instruction for B. Both variants completed 20 calls with zero failures. Both retrieved the labeled span for 13 of 16 answerable cases. Mean retrieval time was 65.89 ms per case. Mean model time was 793.65 ms for A and 941.47 ms for B. Mean input and output tokens were 713.55 and 186.40 for A, and 707.55 and 185.05 for B. The full request took 621,399.89 ms including pacing.
 
-The shorter instruction used six fewer input tokens per call in this sample. B's mean model latency was higher. No answer-quality grades were recorded when the experiment finished, so these measurements alone do not justify replacing the existing instruction. Review of answers and a held-out evaluation remain pending.
+The shorter instruction used six fewer input tokens per call in this sample. B's mean model latency was higher. No answer-quality grades were recorded when the experiment finished, so these measurements alone do not justify replacing the existing instruction. The provisional assistant review and partial held-out results are recorded below.
 
 Assistant review of the prompt-experiment answers suggested 15/16 correctness passes and 4/4 abstention passes for each variant. Both abstained on the checkout question where the relevant passage was missing. In case ss-08, Prompt B's cited UUID used non-ASCII hyphens, so its citation does not exactly match the retrieved ID. These are provisional AI-assisted judgments, and faithfulness and all dataset labels still require human verification. The six-token saving is small and does not justify adopting the shorter prompt on its own.
 
