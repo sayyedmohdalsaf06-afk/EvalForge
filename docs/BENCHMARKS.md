@@ -44,3 +44,5 @@ python benchmarks/prompt_tokens.py /tmp/ef-gpt-oss.json
 ```
 
 The download is unpinned; compare the checksum with the one in the performance report. This measures instruction tokens only. The selected model's tokenizer and complete messages determine actual provider usage.
+
+For free-tier rate limits, add `--interval-seconds 15` to the development command. The comparison stops after a 429 and saves the results already obtained. A partial run still requires another comparison to collect missing cases. Request wall time includes pacing; model latency excludes the intentional wait. Rate limits can be daily as well as per minute, so pacing does not guarantee completion.

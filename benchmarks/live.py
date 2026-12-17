@@ -44,6 +44,7 @@ if __name__ == "__main__":
     parser.add_argument("--split", choices=["development", "held_out"], default="development")
     parser.add_argument("--comparison", help="Read an existing comparison after human review")
     parser.add_argument("--prompt-experiment", action="store_true")
+    parser.add_argument("--interval-seconds", type=float, default=0)
     args = parser.parse_args()
     cases = json.loads((DATA / (args.split + ".json")).read_text())
     with httpx.Client(base_url="http://127.0.0.1:8000", timeout=2400) as client:
@@ -58,7 +59,8 @@ if __name__ == "__main__":
             dataset = post("/datasets", {"name": "SlotSync requirements", "document_id": doc["id"], "cases": cases})
             started = perf_counter()
             run = post("/comparisons", {"dataset_id": dataset["id"], "split": args.split, "prompt_a": BASELINE,
-                       "prompt_b": CANDIDATE if args.prompt_experiment else BASELINE, "top_k": 3})
+                       "prompt_b": CANDIDATE if args.prompt_experiment else BASELINE, "top_k": 3,
+                       "interval_seconds": args.interval_seconds, "stop_on_rate_limit": True})
             elapsed = 1000 * (perf_counter() - started)
         if run["config"]["document_sha256"] != hashlib.sha256((DATA / "slotsync.md").read_bytes()).hexdigest():
             raise ValueError("Comparison source differs from benchmark corpus")

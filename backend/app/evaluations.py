@@ -3,7 +3,7 @@ from contextlib import contextmanager
 import csv
 import io
 import math
-from time import perf_counter
+from time import perf_counter, sleep
 from typing import Literal
 
 from fastapi import APIRouter, HTTPException
@@ -47,6 +47,8 @@ class ComparisonInput(BaseModel):
     prompt_a: str = Field(min_length=1, max_length=4000)
     prompt_b: str = Field(min_length=1, max_length=4000)
     top_k: int = Field(default=3, ge=1, le=10)
+    interval_seconds: float = Field(default=0, ge=0, le=60)
+    stop_on_rate_limit: bool = False
 
 
 class ReviewInput(BaseModel):
@@ -100,11 +102,13 @@ def create_router(engine, settings, get_encoder, provider):
             passages = db.scalars(select(Passage).where(Passage.document_id == document.id)).all()
             if not passages:
                 raise HTTPException(409, "Document has no passages.")
-            comparison = Comparison(id=run_id, dataset_id=dataset.id, status="running", config={"split": body.split, "prompt_a": body.prompt_a, "prompt_b": body.prompt_b, "provider": "groq", "model": settings.groq_model or "unconfigured", "temperature": 0, "top_k": body.top_k, "document_sha256": document.sha256, "embedding_model": document.embedding_model, "chunk_size": document.chunk_size, "overlap": document.overlap, "cache_state": "not_recorded"})
+            comparison = Comparison(id=run_id, dataset_id=dataset.id, status="running", config={"split": body.split, "prompt_a": body.prompt_a, "prompt_b": body.prompt_b, "provider": "groq", "model": settings.groq_model or "unconfigured", "temperature": 0, "top_k": body.top_k, "document_sha256": document.sha256, "embedding_model": document.embedding_model, "chunk_size": document.chunk_size, "overlap": document.overlap, "cache_state": "not_recorded", "interval_seconds": body.interval_seconds, "stop_on_rate_limit": body.stop_on_rate_limit})
             db.add(comparison)
             db.commit()
             db.refresh(comparison)
             try:
+                calls_made = 0
+                rate_limited = False
                 for index, case in enumerate(cases):
                     start = perf_counter()
                     vectors = get_encoder().encode([case["question"]])
@@ -118,6 +122,9 @@ def create_router(engine, settings, get_encoder, provider):
                     if index % 2:
                         variants.reverse()
                     for variant, prompt in variants:
+                        if calls_made and body.interval_seconds:
+                            sleep(body.interval_seconds)
+                        calls_made += 1
                         messages = [{"role": "system", "content": prompt}, {"role": "user", "content": f"Passages:\n{context}\n\nQuestion: {case['question']}"}]
                         start = perf_counter()
                         try:
@@ -128,6 +135,11 @@ def create_router(engine, settings, get_encoder, provider):
                             status, error = "failed", str(exc)
                         db.add(ComparisonResult(comparison_id=comparison.id, case_id=case["id"], variant=variant, status=status, evidence=evidence, messages=messages, answer=answer, error=error, retrieval_ms=retrieval_ms, model_ms=(perf_counter() - start) * 1000, input_tokens=input_tokens, output_tokens=output_tokens))
                         db.commit()
+                        if body.stop_on_rate_limit and error == "Groq request failed (HTTP 429).":
+                            rate_limited = True
+                            break
+                    if rate_limited:
+                        break
             except Exception as exc:
                 db.rollback()
                 finish_run(db, comparison, len(cases))

@@ -36,3 +36,9 @@ These generated vectors measure implementation overhead and do not represent use
 ## Prompt token experiment
 
 A previous offline count using the GPT-OSS tokenizer measured 23 tokens for the baseline system instruction and 17 for the candidate. This is a six-token reduction in the instruction alone. The tokenizer file had SHA-256 `0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3`. The original measurement artifact was lost during workspace recovery, so the count needs to be reproduced before treating it as a verified release result. The candidate has not been tested for answer quality and has not replaced the production prompt.
+
+## Development baseline on Groq
+
+A live development run using `openai/gpt-oss-120b` returned 10 completed calls and 30 HTTP 429 rate-limit failures. Its request wall time was 11,790.95 ms. Retrieval covered 13 of 16 labeled answerable spans at top three for both variants. All human grades were unreviewed. The dataset labels await human verification.
+
+The recorded mean retrieval time was 47.26 ms per case. Mean model times were 341.09 ms for A and 189.55 ms for B, including failed calls. Token means cover the successful calls with reported usage: 714 input and 222.17 output for A, 718.25 input and 189.5 output for B. Rate-limited responses make these timings unsuitable for comparing prompt quality or provider performance. The two prompts were identical.

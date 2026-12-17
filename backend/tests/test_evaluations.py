@@ -115,3 +115,19 @@ def test_all_failed_comparison_is_failed():
         result = client.post("/comparisons", json={"dataset_id": dataset["id"], "prompt_a": "A", "prompt_b": "B"}).json()
         assert result["status"] == "failed"
         assert result["summary"]["failed_calls"] == 2
+
+
+def test_rate_limit_stops_early_and_saves_result():
+    class LimitedProvider:
+        def generate(self, messages):
+            raise ProviderError("Groq request failed (HTTP 429).")
+
+    with make_client(LimitedProvider()) as client:
+        document = client.post("/documents", json={"filename": "rules.md", "content": "A hold lasts five minutes."}).json()
+        cases = [{"id": "one", "question": "How long?", "expected_answer": "Five minutes.", "answerable": True}]
+        dataset = client.post("/datasets", json={"name": "Rules", "document_id": document["id"], "cases": cases}).json()
+        result = client.post("/comparisons", json={"dataset_id": dataset["id"], "prompt_a": "A", "prompt_b": "B",
+                                                   "stop_on_rate_limit": True}).json()
+        assert result["status"] == "failed"
+        assert result["summary"]["failed_calls"] == 1
+        assert result["summary"]["missing_results"] == 1
