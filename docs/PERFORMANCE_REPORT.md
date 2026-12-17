@@ -57,3 +57,5 @@ A second live run completed all 40 development calls using the same instruction 
 | Failed requests | 0/20 | 0/20 |
 
 The complete comparison request took 622,000.20 ms, including 39 intentional 15-second waits. The two variants used identical prompts, so the observed latency difference is not evidence of a prompt improvement. Human correctness, faithfulness and abstention grades remain pending. Hit@3 depends on labels that still await human verification.
+
+The uploaded development answers received an assistant review against the expected answers. For each variant, 15 of 16 answerable cases were suggested as correct and all 4 unanswerable cases were suggested as appropriate abstentions. Both variants abstained on ss-15, where the expected answer is that checkout is simulated. The relevant passage was absent from their top-three evidence. This is an AI-assisted assessment awaiting human verification; faithfulness has not been graded. Per-answer suggestions are recorded in `benchmarks/results/development-ai-review.json`.
