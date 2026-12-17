@@ -75,3 +75,43 @@ def test_held_out_comparison_and_export_exclude_development_cases():
         export = client.get(path + "/export")
         rows = list(csv.DictReader(io.StringIO(export.text)))
         assert [(row["case_id"], row["variant"]) for row in rows] == [("final", "A"), ("final", "B")]
+
+
+def test_interrupted_comparison_preserves_completed_result():
+    class InterruptedProvider:
+        def __init__(self):
+            self.calls = 0
+
+        def generate(self, messages):
+            self.calls += 1
+            if self.calls == 2:
+                raise RuntimeError("unexpected interruption")
+            return "Five minutes.", 10, 4
+
+    with make_client(InterruptedProvider()) as client:
+        document = client.post("/documents", json={"filename": "rules.md", "content": "A hold lasts five minutes."}).json()
+        dataset = client.post("/datasets", json={"name": "Rules", "document_id": document["id"], "cases": [
+            {"id": "one", "question": "How long?", "expected_answer": "Five minutes.", "answerable": True}
+        ]}).json()
+        response = client.post("/comparisons", json={"dataset_id": dataset["id"], "prompt_a": "A", "prompt_b": "B"})
+        assert response.status_code == 500
+        comparison_id = response.json()["detail"].split()[1]
+        saved = client.get("/comparisons/" + comparison_id).json()
+        assert saved["status"] == "partially_completed"
+        assert saved["summary"]["missing_results"] == 1
+        assert saved["results"][0]["answer"] == "Five minutes."
+
+
+def test_all_failed_comparison_is_failed():
+    class FailedProvider:
+        def generate(self, messages):
+            raise ProviderError("Unavailable")
+
+    with make_client(FailedProvider()) as client:
+        document = client.post("/documents", json={"filename": "rules.md", "content": "A hold lasts five minutes."}).json()
+        dataset = client.post("/datasets", json={"name": "Rules", "document_id": document["id"], "cases": [
+            {"id": "one", "question": "How long?", "expected_answer": "Five minutes.", "answerable": True}
+        ]}).json()
+        result = client.post("/comparisons", json={"dataset_id": dataset["id"], "prompt_a": "A", "prompt_b": "B"}).json()
+        assert result["status"] == "failed"
+        assert result["summary"]["failed_calls"] == 2
