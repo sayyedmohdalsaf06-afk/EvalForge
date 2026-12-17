@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>EvalForge · Saved evaluation</title>
+<style>
+:root{font-family:system-ui,-apple-system,sans-serif;color:#172d29;background:#f4f7f5}
+*{box-sizing:border-box}body{margin:0}main{max-width:1280px;margin:auto;padding:40px 24px 64px}
+nav{color:#356759;font-weight:700;border-bottom:1px solid #dce7e1;padding-bottom:22px}
+h1{font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.04em;line-height:1.1;margin:16px 0}
+p{line-height:1.6;color:#526b63}.intro{max-width:690px;margin-bottom:32px}
+.card{background:white;border:1px solid #dce7e1;border-radius:14px;overflow:hidden}
+.heading{padding:22px 24px;border-bottom:1px solid #e5eeea}.heading h2{font-size:1.15rem;margin:0}
+.heading p{margin:5px 0 0;font-size:.9rem}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid #edf2ef;white-space:nowrap}
+th{color:#58766b;font-size:.75rem;letter-spacing:.02em}tr:last-child td{border:0}
+footer{margin-top:22px;font-size:.9rem}a{color:#14634f;font-weight:600}
+</style></head><body><main>
+<nav>EvalForge</nav><div class="intro"><p>READ-ONLY EVALUATION</p>
+<h1>Seat-hold policy comparison</h1>
+<p>Two prompts answered three questions. This saved evaluation records timings, token usage and human review grades.</p></div>
+<section class="card" aria-labelledby="results-title"><div class="heading"><h2 id="results-title">Recorded results</h2>
+<p>One answer was marked incorrect. Retrieval timing is shared by each pair.</p></div>
+<div class="scroll"><table><thead><tr><th scope="col">Test case</th><th scope="col">Prompt</th><th scope="col">Status</th><th scope="col">Retrieval (ms)</th><th scope="col">Model (ms)</th><th scope="col">Input tokens</th><th scope="col">Output tokens</th><th scope="col">Correctness</th><th scope="col">Faithfulness</th><th scope="col">Abstention</th></tr></thead><tbody><tr><td>hold-default</td><td>A</td><td>completed</td><td>271.4</td><td>301.6</td><td>163</td><td>85</td><td>fail</td><td>pass</td><td>unreviewed</td></tr>
+<tr><td>hold-default</td><td>B</td><td>completed</td><td>271.4</td><td>513.6</td><td>156</td><td>106</td><td>pass</td><td>pass</td><td>unreviewed</td></tr>
+<tr><td>hold-exception</td><td>A</td><td>completed</td><td>40.8</td><td>960.4</td><td>171</td><td>160</td><td>pass</td><td>pass</td><td>unreviewed</td></tr>
+<tr><td>hold-exception</td><td>B</td><td>completed</td><td>40.8</td><td>774.7</td><td>164</td><td>178</td><td>pass</td><td>pass</td><td>unreviewed</td></tr>
+<tr><td>refreshments</td><td>A</td><td>completed</td><td>84.1</td><td>592.6</td><td>164</td><td>61</td><td>unreviewed</td><td>unreviewed</td><td>pass</td></tr>
+<tr><td>refreshments</td><td>B</td><td>completed</td><td>84.1</td><td>459.8</td><td>157</td><td>100</td><td>unreviewed</td><td>unreviewed</td><td>pass</td></tr>
+</tbody></table></div></section>
+<footer><p>Unreviewed fields have no recorded human grade. Timings are rounded to one decimal place.</p>
+<a href="results.csv" download>Download results as CSV</a></footer></main></body></html>

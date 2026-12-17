@@ -1,0 +1,7 @@
+case_id,variant,status,retrieval_ms,model_ms,input_tokens,output_tokens,correctness,faithfulness,abstention
+hold-default,A,completed,271.3787499960745,301.59341600665357,163,85,fail,pass,unreviewed
+hold-default,B,completed,271.3787499960745,513.640832999954,156,106,pass,pass,unreviewed
+hold-exception,A,completed,40.77437501109671,960.4230000113603,171,160,pass,pass,unreviewed
+hold-exception,B,completed,40.77437501109671,774.6622920094524,164,178,pass,pass,unreviewed
+refreshments,A,completed,84.13204200041946,592.6300830033142,164,61,unreviewed,unreviewed,pass
+refreshments,B,completed,84.13204200041946,459.82166699832305,157,100,unreviewed,unreviewed,pass
