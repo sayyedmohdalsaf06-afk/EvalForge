@@ -42,3 +42,18 @@ A previous offline count using the GPT-OSS tokenizer measured 23 tokens for the 
 A live development run using `openai/gpt-oss-120b` returned 10 completed calls and 30 HTTP 429 rate-limit failures. Its request wall time was 11,790.95 ms. Retrieval covered 13 of 16 labeled answerable spans at top three for both variants. All human grades were unreviewed. The dataset labels await human verification.
 
 The recorded mean retrieval time was 47.26 ms per case. Mean model times were 341.09 ms for A and 189.55 ms for B, including failed calls. Token means cover the successful calls with reported usage: 714 input and 222.17 output for A, 718.25 input and 189.5 output for B. Rate-limited responses make these timings unsuitable for comparing prompt quality or provider performance. The two prompts were identical.
+
+## Paced development baseline
+
+A second live run completed all 40 development calls using the same instruction for both variants and a 15-second interval between calls. Groq model `openai/gpt-oss-120b`, temperature 0, MiniLM embeddings and top-k 3 were used. No calls failed. The source SHA-256 was `9a58816e268dfde6b23eb946ffad9b5d2623a26b3650bd6e163688f4ce91041c`.
+
+| Metric | A | B |
+| --- | ---: | ---: |
+| Mean retrieval latency | 72.57 ms | 72.57 ms |
+| Mean model latency | 964.26 ms | 792.71 ms |
+| Mean input tokens | 707.85 | 707.85 |
+| Mean output tokens | 190.45 | 185.75 |
+| Labeled-span Hit@3 | 13/16 | 13/16 |
+| Failed requests | 0/20 | 0/20 |
+
+The complete comparison request took 622,000.20 ms, including 39 intentional 15-second waits. The two variants used identical prompts, so the observed latency difference is not evidence of a prompt improvement. Human correctness, faithfulness and abstention grades remain pending. Hit@3 depends on labels that still await human verification.
