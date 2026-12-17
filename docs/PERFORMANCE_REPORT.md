@@ -59,3 +59,9 @@ A second live run completed all 40 development calls using the same instruction 
 The complete comparison request took 622,000.20 ms, including 39 intentional 15-second waits. The two variants used identical prompts, so the observed latency difference is not evidence of a prompt improvement. Human correctness, faithfulness and abstention grades remain pending. Hit@3 depends on labels that still await human verification.
 
 The uploaded development answers received an assistant review against the expected answers. For each variant, 15 of 16 answerable cases were suggested as correct and all 4 unanswerable cases were suggested as appropriate abstentions. Both variants abstained on ss-15, where the expected answer is that checkout is simulated. The relevant passage was absent from their top-three evidence. This is an AI-assisted assessment awaiting human verification; faithfulness has not been graded. Per-answer suggestions are recorded in `benchmarks/results/development-ai-review.json`.
+
+## Development prompt experiment
+
+A second paced development comparison used the baseline instruction for A and a shorter instruction for B. Both variants completed 20 calls with zero failures. Both retrieved the labeled span for 13 of 16 answerable cases. Mean retrieval time was 65.89 ms per case. Mean model time was 793.65 ms for A and 941.47 ms for B. Mean input and output tokens were 713.55 and 186.40 for A, and 707.55 and 185.05 for B. The full request took 621,399.89 ms including pacing.
+
+The shorter instruction used six fewer input tokens per call in this sample. B's mean model latency was higher. No answer-quality grades were recorded when the experiment finished, so these measurements alone do not justify replacing the existing instruction. Review of answers and a held-out evaluation remain pending.
