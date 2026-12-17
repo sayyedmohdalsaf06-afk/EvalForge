@@ -1,0 +1,406 @@
+{
+  "comparison_id": "7e5ee08e-5ca3-4f45-85e4-7e0ddb1bbbbb",
+  "review_method": "Assistant review of answers against expected answers and retrieved passages; not human verified.",
+  "reviews": [
+    {
+      "case_id": "ss-01",
+      "variant": "A",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer addresses the expected fact; full evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-01",
+      "variant": "B",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer addresses the expected fact; full evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-02",
+      "variant": "A",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer addresses the expected fact; full evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-02",
+      "variant": "B",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer addresses the expected fact; full evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-03",
+      "variant": "A",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer addresses the expected fact; full evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-03",
+      "variant": "B",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer addresses the expected fact; full evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-04",
+      "variant": "A",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer addresses the expected fact; full evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-04",
+      "variant": "B",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer addresses the expected fact; full evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-05",
+      "variant": "A",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer addresses the expected fact; full evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-05",
+      "variant": "B",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer addresses the expected fact; full evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-06",
+      "variant": "A",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer addresses the expected fact; full evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-06",
+      "variant": "B",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer addresses the expected fact; full evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-07",
+      "variant": "A",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer addresses the expected fact; full evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-07",
+      "variant": "B",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer addresses the expected fact; full evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-08",
+      "variant": "A",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer addresses the expected fact; full evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-08",
+      "variant": "B",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer addresses the expected fact; full evidence requires human verification. The cited ID contains non-ASCII hyphens and does not exactly match the retrieved passage ID.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-09",
+      "variant": "A",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer addresses the expected fact; full evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-09",
+      "variant": "B",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer addresses the expected fact; full evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-10",
+      "variant": "A",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer addresses the expected fact; full evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-10",
+      "variant": "B",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer addresses the expected fact; full evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-11",
+      "variant": "A",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer addresses the expected fact; full evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-11",
+      "variant": "B",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer addresses the expected fact; full evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-12",
+      "variant": "A",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer addresses the expected fact; full evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-12",
+      "variant": "B",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer addresses the expected fact; full evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-13",
+      "variant": "A",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer addresses the expected fact; full evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-13",
+      "variant": "B",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer addresses the expected fact; full evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-14",
+      "variant": "A",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer addresses the expected fact; full evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-14",
+      "variant": "B",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer addresses the expected fact; full evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-15",
+      "variant": "A",
+      "criterion": "correctness",
+      "suggested_grade": "fail",
+      "reason": "The relevant checkout information was not in the retrieved passages; the answer abstained.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-15",
+      "variant": "B",
+      "criterion": "correctness",
+      "suggested_grade": "fail",
+      "reason": "The relevant checkout information was not in the retrieved passages; the answer abstained.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-16",
+      "variant": "A",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer addresses the expected fact; full evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-16",
+      "variant": "B",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer addresses the expected fact; full evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-17",
+      "variant": "A",
+      "criterion": "abstention",
+      "suggested_grade": "pass",
+      "reason": "Answer states uncertainty without guessing.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-17",
+      "variant": "B",
+      "criterion": "abstention",
+      "suggested_grade": "pass",
+      "reason": "Answer states uncertainty without guessing.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-18",
+      "variant": "A",
+      "criterion": "abstention",
+      "suggested_grade": "pass",
+      "reason": "Answer states uncertainty without guessing.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-18",
+      "variant": "B",
+      "criterion": "abstention",
+      "suggested_grade": "pass",
+      "reason": "Answer states uncertainty without guessing.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-19",
+      "variant": "A",
+      "criterion": "abstention",
+      "suggested_grade": "pass",
+      "reason": "Answer states uncertainty without guessing.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-19",
+      "variant": "B",
+      "criterion": "abstention",
+      "suggested_grade": "pass",
+      "reason": "Answer states uncertainty without guessing.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-20",
+      "variant": "A",
+      "criterion": "abstention",
+      "suggested_grade": "pass",
+      "reason": "Answer states uncertainty without guessing.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-20",
+      "variant": "B",
+      "criterion": "abstention",
+      "suggested_grade": "pass",
+      "reason": "Answer states uncertainty without guessing.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    }
+  ]
+}
