@@ -71,3 +71,15 @@ Assistant review of the prompt-experiment answers suggested 15/16 correctness pa
 ## Partial held-out run
 
 The held-out run stopped on HTTP 429 after 11 successful calls, one failed call and eight unattempted calls. The completed responses covered six of ten questions; none of the unanswerable questions ran. An assistant provisionally judged all 11 completed answers correct against their expected answers. Human verification and faithfulness review remain pending. The partial sample cannot establish held-out accuracy or abstention performance. A subsequent retry failed on its first call with HTTP 429.
+
+## Citation signal review
+
+The existing `signals-v1` citation check was rerun against the three uploaded comparisons. It looks for exact ASCII UUIDs among retrieved passage IDs and does not assess whether a passage supports the associated claim.
+
+| Saved run | Completed answers with matching IDs | Flagged for review | Not applicable |
+| --- | ---: | ---: | ---: |
+| Development baseline | 30 | 2 | 8 |
+| Development prompt experiment | 30 | 3 | 7 |
+| Partial held-out run | 11 | 0 | 0 |
+
+The baseline flags were both checkout answers that abstained after retrieval missed the relevant passage. The prompt experiment flagged those two answers and ss-08 B, where a cited ID used non-ASCII hyphens. No failed or missing held-out responses were counted in this check. These counts do not establish faithfulness; human review remains pending.
