@@ -25,6 +25,7 @@ def test_compare_same_evidence_review_and_failure():
         result = client.post("/comparisons", json={"dataset_id": dataset_id, "prompt_a": "prompt A", "prompt_b": "prompt B"})
         assert result.status_code == 201
         data = result.json()
+        assert data["status"] == "partially_completed"
         assert data["summary"]["paired_successful_cases"] == 0
         assert data["summary"]["failed_calls"] == 1
         a, b = data["results"]

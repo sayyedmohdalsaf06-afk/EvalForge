@@ -1,4 +1,5 @@
 """Small, inspectable prompt comparison workflow with manual review."""
+from contextlib import contextmanager
 import csv
 import io
 import math
@@ -8,10 +9,10 @@ from typing import Literal
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field, field_validator
-from sqlalchemy import select
+from sqlalchemy import select, func
 from sqlalchemy.orm import Session
 
-from app.models import Comparison, ComparisonResult, Dataset, Document, Passage
+from app.models import new_id, Comparison, ComparisonResult, Dataset, Document, Passage
 from app.automatic_checks import automatic_checks
 from app.ai_reviewer import suggest
 from app.provider import ProviderError
@@ -85,8 +86,8 @@ def create_router(engine, settings, get_encoder, provider):
     def create_comparison(body: ComparisonInput):
         if not body.prompt_a.strip() or not body.prompt_b.strip():
             raise HTTPException(422, "Prompts cannot be blank.")
-        with Session(engine) as db:
-            dataset = db.get(Dataset, body.dataset_id)
+        run_id = new_id()
+        with run_session(engine, run_id) as db:
             if not dataset:
                 raise HTTPException(404, "Dataset not found.")
             cases = [case for case in dataset.cases if case["split"] == body.split]
@@ -98,36 +99,40 @@ def create_router(engine, settings, get_encoder, provider):
             passages = db.scalars(select(Passage).where(Passage.document_id == document.id)).all()
             if not passages:
                 raise HTTPException(409, "Document has no passages.")
-            comparison = Comparison(dataset_id=dataset.id, status="running", config={"split": body.split, "prompt_a": body.prompt_a, "prompt_b": body.prompt_b, "provider": "groq", "model": settings.groq_model or "unconfigured", "temperature": 0, "top_k": body.top_k, "document_sha256": document.sha256, "embedding_model": document.embedding_model, "chunk_size": document.chunk_size, "overlap": document.overlap, "cache_state": "not_recorded"})
+            comparison = Comparison(id=run_id, dataset_id=dataset.id, status="running", config={"split": body.split, "prompt_a": body.prompt_a, "prompt_b": body.prompt_b, "provider": "groq", "model": settings.groq_model or "unconfigured", "temperature": 0, "top_k": body.top_k, "document_sha256": document.sha256, "embedding_model": document.embedding_model, "chunk_size": document.chunk_size, "overlap": document.overlap, "cache_state": "not_recorded"})
             db.add(comparison)
             db.commit()
             db.refresh(comparison)
-            for index, case in enumerate(cases):
-                start = perf_counter()
-                vectors = get_encoder().encode([case["question"]])
-                if len(vectors) != 1 or len(vectors[0]) != 384 or not all(math.isfinite(x) for x in vectors[0]):
-                    comparison.status = "failed"
-                    db.commit()
-                    raise HTTPException(500, f"Embedding failed; comparison {comparison.id} was retained.")
-                ranked = sorted(((cosine(vectors[0], p.embedding), p) for p in passages), key=lambda item: (-item[0], item[1].start_offset))[:body.top_k]
-                evidence = [{"id": p.id, "section": p.section, "start_offset": p.start_offset, "end_offset": p.end_offset, "text": p.text, "score": float(score)} for score, p in ranked]
-                retrieval_ms = (perf_counter() - start) * 1000
-                context = "\n\n".join(f"[{p['id']}] {p['section']}\n{p['text']}" for p in evidence)
-                variants = [("A", body.prompt_a), ("B", body.prompt_b)]
-                if index % 2:
-                    variants.reverse()
-                for variant, prompt in variants:
-                    messages = [{"role": "system", "content": prompt}, {"role": "user", "content": f"Passages:\n{context}\n\nQuestion: {case['question']}"}]
+            try:
+                for index, case in enumerate(cases):
                     start = perf_counter()
-                    try:
-                        answer, input_tokens, output_tokens = provider.generate(messages)
-                        status, error = "completed", None
-                    except ProviderError as exc:
-                        answer, input_tokens, output_tokens = None, None, None
-                        status, error = "failed", str(exc)
-                    db.add(ComparisonResult(comparison_id=comparison.id, case_id=case["id"], variant=variant, status=status, evidence=evidence, messages=messages, answer=answer, error=error, retrieval_ms=retrieval_ms, model_ms=(perf_counter() - start) * 1000, input_tokens=input_tokens, output_tokens=output_tokens))
-                    db.commit()
-            comparison.status = "completed"
+                    vectors = get_encoder().encode([case["question"]])
+                    if len(vectors) != 1 or len(vectors[0]) != 384 or not all(math.isfinite(x) for x in vectors[0]):
+                        raise HTTPException(500, f"Embedding failed; comparison {comparison.id} was retained.")
+                    ranked = sorted(((cosine(vectors[0], p.embedding), p) for p in passages), key=lambda item: (-item[0], item[1].start_offset))[:body.top_k]
+                    evidence = [{"id": p.id, "section": p.section, "start_offset": p.start_offset, "end_offset": p.end_offset, "text": p.text, "score": float(score)} for score, p in ranked]
+                    retrieval_ms = (perf_counter() - start) * 1000
+                    context = "\n\n".join(f"[{p['id']}] {p['section']}\n{p['text']}" for p in evidence)
+                    variants = [("A", body.prompt_a), ("B", body.prompt_b)]
+                    if index % 2:
+                        variants.reverse()
+                    for variant, prompt in variants:
+                        messages = [{"role": "system", "content": prompt}, {"role": "user", "content": f"Passages:\n{context}\n\nQuestion: {case['question']}"}]
+                        start = perf_counter()
+                        try:
+                            answer, input_tokens, output_tokens = provider.generate(messages)
+                            status, error = "completed", None
+                        except ProviderError as exc:
+                            answer, input_tokens, output_tokens = None, None, None
+                            status, error = "failed", str(exc)
+                        db.add(ComparisonResult(comparison_id=comparison.id, case_id=case["id"], variant=variant, status=status, evidence=evidence, messages=messages, answer=answer, error=error, retrieval_ms=retrieval_ms, model_ms=(perf_counter() - start) * 1000, input_tokens=input_tokens, output_tokens=output_tokens))
+                        db.commit()
+            except Exception as exc:
+                db.rollback()
+                finish_run(db, comparison, len(cases))
+                db.commit()
+                raise HTTPException(500, f"Comparison {comparison.id} was interrupted. Saved results are available.") from exc
+            finish_run(db, comparison, len(cases))
             db.commit()
             return comparison_response(db, comparison)
 
@@ -137,6 +142,12 @@ def create_router(engine, settings, get_encoder, provider):
             comparison = db.get(Comparison, comparison_id)
             if not comparison:
                 raise HTTPException(404, "Comparison not found.")
+            if comparison.status == "running" and engine.dialect.name == "postgresql":
+                if db.scalar(select(func.pg_try_advisory_xact_lock(func.hashtextextended(comparison.id, 0)))):
+                    db.refresh(comparison)
+                    dataset = db.get(Dataset, comparison.dataset_id)
+                    finish_run(db, comparison, sum(c["split"] == comparison.config["split"] for c in dataset.cases))
+                    db.commit()
             return comparison_response(db, comparison)
 
     @router.get("/comparisons/{comparison_id}/export")
@@ -198,6 +209,34 @@ def create_router(engine, settings, get_encoder, provider):
     return router
 
 
+@contextmanager
+def run_session(engine, run_id):
+    with engine.connect() as connection, Session(connection) as db:
+        postgres = engine.dialect.name == "postgresql"
+        lock_key = func.hashtextextended(run_id, 0)
+        if postgres:
+            db.scalar(select(func.pg_advisory_lock(lock_key)))
+        try:
+            yield db
+        finally:
+            if postgres:
+                db.rollback()
+                db.scalar(select(func.pg_advisory_unlock(lock_key)))
+
+
+def terminal_status(successes, case_count):
+    if successes == case_count * 2:
+        return "completed"
+    return "partially_completed" if successes else "failed"
+
+
+def finish_run(db, comparison, case_count):
+    successes = db.scalar(select(func.count()).select_from(ComparisonResult).where(
+        ComparisonResult.comparison_id == comparison.id, ComparisonResult.status == "completed"
+    ))
+    comparison.status = terminal_status(successes, case_count)
+
+
 def dataset_response(dataset):
     return {"id": dataset.id, "name": dataset.name, "document_id": dataset.document_id, "created_at": dataset.created_at.isoformat(), "cases": dataset.cases}
 
@@ -211,4 +250,4 @@ def comparison_response(db, comparison):
     for item in items:
         pairs[item["case_id"]][item["variant"]] = item
     paired = sum(all(v in pair and pair[v]["status"] == "completed" for v in ("A", "B")) for pair in pairs.values())
-    return {"id": comparison.id, "dataset_id": comparison.dataset_id, "created_at": comparison.created_at.isoformat(), "status": comparison.status, "config": comparison.config, "cases": [c for c in dataset.cases if c["split"] == comparison.config["split"]], "summary": {"cases": len(pairs), "paired_successful_cases": paired, "failed_calls": sum(r.status == "failed" for r in results), "unreviewed_successful_calls": sum(r.status == "completed" and (r.review is None or all(r.review.get(k, "unreviewed") == "unreviewed" for k in ("correctness", "faithfulness", "abstention"))) for r in results), "missing_results": len(pairs) * 2 - len(results)}, "results": items}
+    return {"id": comparison.id, "dataset_id": comparison.dataset_id, "created_at": comparison.created_at.isoformat(), "status": ("running" if comparison.status == "running" else terminal_status(sum(r.status == "completed" for r in results), len(pairs))), "config": comparison.config, "cases": [c for c in dataset.cases if c["split"] == comparison.config["split"]], "summary": {"cases": len(pairs), "paired_successful_cases": paired, "failed_calls": sum(r.status == "failed" for r in results), "unreviewed_successful_calls": sum(r.status == "completed" and (r.review is None or all(r.review.get(k, "unreviewed") == "unreviewed" for k in ("correctness", "faithfulness", "abstention"))) for r in results), "missing_results": len(pairs) * 2 - len(results)}, "results": items}
