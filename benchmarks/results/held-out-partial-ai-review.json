@@ -1,0 +1,122 @@
+{
+  "comparison_id": "998da3f4-69f8-4604-b24a-03338ab3693c",
+  "review_method": "Assistant assessment of completed answers against expected answers; human review pending.",
+  "coverage": {
+    "successful_answers": 11,
+    "failed_calls": 1,
+    "missing_calls": 8,
+    "unanswerable_cases_evaluated": 0
+  },
+  "reviews": [
+    {
+      "case_id": "ss-21",
+      "variant": "A",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer matches the expected answer; its supporting evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-21",
+      "variant": "B",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer matches the expected answer; its supporting evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-22",
+      "variant": "A",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer matches the expected answer; its supporting evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-22",
+      "variant": "B",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer matches the expected answer; its supporting evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-23",
+      "variant": "A",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer matches the expected answer; its supporting evidence requires human verification. The cited passage should be checked for the workshop-specific seat rule.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-23",
+      "variant": "B",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer matches the expected answer; its supporting evidence requires human verification. The cited passage should be checked for the workshop-specific seat rule.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-24",
+      "variant": "A",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer matches the expected answer; its supporting evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-24",
+      "variant": "B",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer matches the expected answer; its supporting evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-25",
+      "variant": "A",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer matches the expected answer; its supporting evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-25",
+      "variant": "B",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer matches the expected answer; its supporting evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    },
+    {
+      "case_id": "ss-26",
+      "variant": "B",
+      "criterion": "correctness",
+      "suggested_grade": "pass",
+      "reason": "Answer matches the expected answer; its supporting evidence requires human verification.",
+      "reviewer": "AI-assisted review",
+      "human_verified": false,
+      "faithfulness": "pending human review"
+    }
+  ]
+}

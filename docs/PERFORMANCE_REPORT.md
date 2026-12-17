@@ -67,3 +67,7 @@ A second paced development comparison used the baseline instruction for A and a 
 The shorter instruction used six fewer input tokens per call in this sample. B's mean model latency was higher. No answer-quality grades were recorded when the experiment finished, so these measurements alone do not justify replacing the existing instruction. Review of answers and a held-out evaluation remain pending.
 
 Assistant review of the prompt-experiment answers suggested 15/16 correctness passes and 4/4 abstention passes for each variant. Both abstained on the checkout question where the relevant passage was missing. In case ss-08, Prompt B's cited UUID used non-ASCII hyphens, so its citation does not exactly match the retrieved ID. These are provisional AI-assisted judgments, and faithfulness and all dataset labels still require human verification. The six-token saving is small and does not justify adopting the shorter prompt on its own.
+
+## Partial held-out run
+
+The held-out run stopped on HTTP 429 after 11 successful calls, one failed call and eight unattempted calls. The completed responses covered six of ten questions; none of the unanswerable questions ran. An assistant provisionally judged all 11 completed answers correct against their expected answers. Human verification and faithfulness review remain pending. The partial sample cannot establish held-out accuracy or abstention performance. A subsequent retry failed on its first call with HTTP 429.
