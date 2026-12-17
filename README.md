@@ -4,6 +4,12 @@ EvalForge is a local evaluation workspace for document-based AI assistants. Give
 
 **Project status:** Working single-user MVP. The library-policy walkthrough exercised document import, saved questions, paired comparisons, manual and AI review, and CSV export. In a separate deliberate-error run, Prompt B answered “ten books” where the policy allowed five. The AI reviewer identified the contradiction and suggested failing both correctness and faithfulness.
 
+## Portfolio materials
+
+[Architecture](docs/ARCHITECTURE.md) · [Benchmark instructions](docs/BENCHMARKS.md) · [Performance report](docs/PERFORMANCE_REPORT.md) · [Case study](docs/CASE_STUDY.md)
+
+To preview the read-only saved-results demonstration, run `python -m http.server 8080 --bind 127.0.0.1 --directory docs/demo` and open `http://127.0.0.1:8080`. Publish only the contents of `docs/demo` for static hosting.
+
 ## Run locally on macOS
 
 Install Git, Docker Desktop with Compose, Python 3.12 or 3.13, and Node.js 24 with npm. Start Docker Desktop. From a fresh checkout:
@@ -60,7 +66,7 @@ React and TypeScript render the workspace. Vite forwards local API calls to Fast
 
 Backend tests use SQLite, a deterministic encoder and fixture provider responses. They exercise API behavior, split selection, failure handling, review persistence and export. Frontend checks cover the attention filter, batch eligibility and the production build. The recorded library exercise used live model calls and a small development dataset. It supplies examples of behavior; a general accuracy estimate requires independent labeled cases.
 
-The local release accepts Markdown and supports manual dataset entry. The Groq adapter handles live generation. The app has no user accounts and should run on localhost. Provider limits can interrupt a run. A partially completed generation run can remain marked running. A batch AI review can be retried using **Review all answers**. Human judgments and AI suggestions have separate fields. The CSV omits full answers, questions, passages and explanations; use the saved comparison to investigate a grade.
+The local release accepts Markdown and supports manual dataset entry. The Groq adapter handles live generation. The app has no user accounts and should run on localhost. Provider limits can interrupt a run. Reopening an interrupted PostgreSQL comparison reconciles its status from saved results after the worker releases its lock. A batch AI review can be retried using **Review all answers**. Human judgments and AI suggestions have separate fields. The CSV omits full answers, questions, passages and explanations; use the saved comparison to investigate a grade.
 
 **Troubleshooting.** If Vite reports `ECONNREFUSED 127.0.0.1:8000`, restart the backend in its terminal and wait for “Application startup complete.” After pulling schema changes, run the Alembic command above. For a Groq error, check the backend's configured key, model and provider quota before retrying.
 
