@@ -6,7 +6,7 @@ EvalForge is a local evaluation workspace for document-based AI assistants. Give
 
 ## Portfolio materials
 
-[Architecture](docs/ARCHITECTURE.md) · [Benchmark instructions](docs/BENCHMARKS.md) · [Performance report](docs/PERFORMANCE_REPORT.md) · [Case study](docs/CASE_STUDY.md)
+[Architecture](docs/ARCHITECTURE.md) · [Benchmark instructions](docs/BENCHMARKS.md) · [Performance report](docs/PERFORMANCE_REPORT.md) · [Live read-only demo](https://sayyedmohdalsaf06-afk.github.io/EvalForge/) · [Case study](docs/CASE_STUDY.md)
 
 To preview the read-only saved-results demonstration, run `python -m http.server 8080 --bind 127.0.0.1 --directory docs/demo` and open `http://127.0.0.1:8080`. Publish only the contents of `docs/demo` for static hosting.
 
