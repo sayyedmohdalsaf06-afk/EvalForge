@@ -32,3 +32,7 @@ On the isolated local PostgreSQL container, 20 fixed-seed synthetic queries per 
 | 1,000 | 81.12 ms | 5.48 ms |
 
 These generated vectors measure implementation overhead and do not represent user documents or provider traffic. Python uses preloaded vectors. SQL includes the local database query. The workload has no concurrency test. The existing production ranker remains in place until performance and quality are checked on representative documents. Raw output is in [synthetic-ranking.json](../benchmarks/results/synthetic-ranking.json).
+
+## Prompt token experiment
+
+A previous offline count using the GPT-OSS tokenizer measured 23 tokens for the baseline system instruction and 17 for the candidate. This is a six-token reduction in the instruction alone. The tokenizer file had SHA-256 `0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3`. The original measurement artifact was lost during workspace recovery, so the count needs to be reproduced before treating it as a verified release result. The candidate has not been tested for answer quality and has not replaced the production prompt.

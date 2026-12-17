@@ -32,3 +32,15 @@ Set DATABASE_URL for the scratch database. The script rolls back inserted benchm
 ```
 
 The integration test inserts data into the specified database. Use an isolated database.
+
+## Prompt token count
+
+Install `tokenizers==0.22.2`, download the GPT-OSS tokenizer and compare the system instructions separately from provider calls:
+
+```sh
+curl -fsSL https://huggingface.co/openai/gpt-oss-120b/resolve/main/tokenizer.json -o /tmp/ef-gpt-oss.json
+sha256sum /tmp/ef-gpt-oss.json
+python benchmarks/prompt_tokens.py /tmp/ef-gpt-oss.json
+```
+
+The download is unpinned; compare the checksum with the one in the performance report. This measures instruction tokens only. The selected model's tokenizer and complete messages determine actual provider usage.
