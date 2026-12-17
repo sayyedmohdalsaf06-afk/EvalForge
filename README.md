@@ -64,10 +64,10 @@ React and TypeScript render the workspace. Vite forwards local API calls to Fast
 (cd frontend && node --test tests/*.test.ts && npm run build)
 ```
 
-Backend tests use SQLite, a deterministic encoder and fixture provider responses. They exercise API behavior, split selection, failure handling, review persistence and export. Frontend checks cover the attention filter, batch eligibility and the production build. The recorded library exercise used live model calls and a small development dataset. It supplies examples of behavior; a general accuracy estimate requires independent labeled cases.
+Backend tests use SQLite, a deterministic encoder and fixture provider responses. An optional integration test uses a dedicated PostgreSQL database. They exercise API behavior, split selection, failure handling, review persistence and export. Frontend checks cover the attention filter, batch eligibility and the production build. The recorded library exercise used live model calls and a small development dataset. It supplies examples of behavior; a general accuracy estimate requires independent labeled cases.
 
 The local release accepts Markdown and supports manual dataset entry. The Groq adapter handles live generation. The app has no user accounts and should run on localhost. Provider limits can interrupt a run. Reopening an interrupted PostgreSQL comparison reconciles its status from saved results after the worker releases its lock. A batch AI review can be retried using **Review all answers**. Human judgments and AI suggestions have separate fields. The CSV omits full answers, questions, passages and explanations; use the saved comparison to investigate a grade.
 
 **Troubleshooting.** If Vite reports `ECONNREFUSED 127.0.0.1:8000`, restart the backend in its terminal and wait for “Application startup complete.” After pulling schema changes, run the Alembic command above. For a Groq error, check the backend's configured key, model and provider quota before retrying.
 
-The original design documents describe broader product plans. [Requirements](docs/PRODUCT_REQUIREMENTS.md) · [Architecture](docs/ARCHITECTURE.md) · [API and evaluation design](docs/API_AND_EVALUATION.md)
+The requirements document includes original product goals and identifies remaining work. [Requirements](docs/PRODUCT_REQUIREMENTS.md) · [Architecture](docs/ARCHITECTURE.md) · [API and evaluation design](docs/API_AND_EVALUATION.md)

@@ -1,6 +1,6 @@
 # Product requirements
 
-**Status:** Proposed. This document is the canonical product scope for EvalForge.
+**Status:** Product scope and original MVP goals. The local MVP and read-only portfolio demo are implemented. The held-out evaluation and independent human review remain incomplete.
 
 ## Problem
 
@@ -35,14 +35,14 @@ Use a dated, public SlotSync documentation snapshot. Start with booking holds, c
 
 ## Dataset and measurement
 
-Target 30 human-reviewed questions: 20 development and 10 held-out. Include direct questions, exceptions, paraphrases and unanswerable questions in both sets. Hold-out cases stay untouched during tuning; freeze variants before final comparison. These are targets, not completed results.
+The dataset contains 30 questions: 20 development and 10 held-out. All labels await human verification. Include direct questions, exceptions, paraphrases and unanswerable questions in both sets. Hold-out cases stay untouched during tuning; freeze variants before final comparison. These are targets, not completed results.
 
 Measure retrieval hit@3 against labeled evidence, human-reviewed correctness and faithfulness, abstention on unanswerable cases, and completed-call latency. Show raw fractions and explicitly exclude failures or pending reviews from the appropriate denominators while displaying their counts. Stable source locations—not changing chunk IDs alone—must support evidence matching across chunk sizes.
 
-## First implementation milestone
+## Original implementation milestone
 
-Create a vertical slice from one Markdown document to a retrieved passage and a saved answer, with a real Groq adapter and recorded settings, timings and errors. Use a labeled deterministic stub only for tests. Without a provider key, verify retrieval and persistence separately and report live generation as untested.
+The first milestone was to create a vertical slice from one Markdown document to a retrieved passage and a saved answer, with a real Groq adapter and recorded settings, timings and errors. Use a labeled deterministic stub only for tests. Without a provider key, verify retrieval and persistence separately and report live generation as untested.
 
 ## Out of scope
 
-No agents, Redis, Celery, Kubernetes, model training, paid infrastructure or multi-user accounts in the first release. A public read-only demo, PDF ingestion, another provider and DeepEval can follow only after the core works. No real benchmark numbers exist yet.
+No agents, Redis, Celery, Kubernetes, model training, paid infrastructure or multi-user accounts in the first release. The public read-only demo displays saved results. PDF ingestion, another provider and DeepEval are future possibilities. Live development measurements and the incomplete held-out results are documented in the [performance report](PERFORMANCE_REPORT.md).

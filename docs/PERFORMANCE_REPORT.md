@@ -13,7 +13,7 @@ These are small historical observations. The CSV does not record the model, comp
 
 ## Current verification
 
-The backend passes 14 tests, including an isolated PostgreSQL active-worker and abandoned-run check. The frontend passes four tests and builds for production. Alembic upgraded to 0003, downgraded to base and upgraded to 0003 on PostgreSQL 16 with pgvector. These results do not include a live provider call.
+The latest full backend check passed 15 tests, including an isolated PostgreSQL active-worker and abandoned-run check. The frontend passes four tests and builds for production. Alembic upgraded to 0003, downgraded to base and upgraded to 0003 on PostgreSQL 16 with pgvector. These results do not include a live provider call.
 
 The 30 SlotSync labels await human verification. Development latency, token usage and failure measurements are recorded below. Human correctness, faithfulness and abstention judgments and complete held-out results remain pending.
 
@@ -35,7 +35,7 @@ These generated vectors measure implementation overhead and do not represent use
 
 ## Prompt token experiment
 
-A previous offline count using the GPT-OSS tokenizer measured 23 tokens for the baseline system instruction and 17 for the candidate. This is a six-token reduction in the instruction alone. The tokenizer file had SHA-256 `0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3`. The original measurement artifact was lost during workspace recovery, so the count needs to be reproduced before treating it as a verified release result. The candidate has not been tested for answer quality and has not replaced the production prompt.
+A previous offline count using the GPT-OSS tokenizer measured 23 tokens for the baseline system instruction and 17 for the candidate. This is a six-token reduction in the instruction alone. The tokenizer file had SHA-256 `0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3`. The original measurement artifact was lost during workspace recovery, so the count needs to be reproduced before treating it as a verified release result. The candidate has a provisional assistant review recorded below, and has not replaced the production prompt.
 
 ## Development baseline on Groq
 
@@ -70,7 +70,7 @@ Assistant review of the prompt-experiment answers suggested 15/16 correctness pa
 
 ## Partial held-out run
 
-The held-out run stopped on HTTP 429 after 11 successful calls, one failed call and eight unattempted calls. The completed responses covered six of ten questions; none of the unanswerable questions ran. An assistant provisionally judged all 11 completed answers correct against their expected answers. Human verification and faithfulness review remain pending. The partial sample cannot establish held-out accuracy or abstention performance. A subsequent retry failed on its first call with HTTP 429.
+The held-out run stopped on HTTP 429 after 11 successful calls, one failed call and eight unattempted calls. The completed responses covered six of ten questions; none of the unanswerable questions ran. An assistant provisionally judged all 11 completed answers correct against their expected answers. Human verification and faithfulness review remain pending. The partial sample cannot establish held-out accuracy or abstention performance. A subsequent retry failed on its first call with HTTP 429. A later 30-second-paced retry completed two calls before another rate-limit failure. Neither retry completed the held-out set.
 
 ## Citation signal review
 
