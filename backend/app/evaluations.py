@@ -88,6 +88,7 @@ def create_router(engine, settings, get_encoder, provider):
             raise HTTPException(422, "Prompts cannot be blank.")
         run_id = new_id()
         with run_session(engine, run_id) as db:
+            dataset = db.get(Dataset, body.dataset_id)
             if not dataset:
                 raise HTTPException(404, "Dataset not found.")
             cases = [case for case in dataset.cases if case["split"] == body.split]
