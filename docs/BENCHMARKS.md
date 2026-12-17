@@ -22,3 +22,13 @@ python benchmarks/ranking.py --sizes 10 100 1000 --queries 20
 ```
 
 Set DATABASE_URL for the scratch database. The script rolls back inserted benchmark data. Python timing starts after vectors are loaded, while SQL timing includes a database round trip. These timings exclude embeddings and model calls. They do not establish live end-to-end performance.
+
+## Verification commands
+
+```sh
+(cd backend && alembic upgrade head)
+(cd backend && EVALFORGE_TEST_DATABASE_URL="$DATABASE_URL" python -m pytest -q)
+(cd frontend && npm ci && node --test tests/*.test.ts && npm run build)
+```
+
+The integration test inserts data into the specified database. Use an isolated database.
