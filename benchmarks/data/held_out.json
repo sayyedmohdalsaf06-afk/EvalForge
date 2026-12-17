@@ -1,0 +1,158 @@
+[
+  {
+    "id": "ss-21",
+    "question": "What happens when Asha closes the tab without confirming?",
+    "expected_answer": "Her hold expires at 10:05 and Kabir can claim the seat.",
+    "answerable": true,
+    "expected_sources": [
+      "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md#L21"
+    ],
+    "split": "held_out",
+    "category": "conditional",
+    "verification": "awaiting_human",
+    "reference": "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md",
+    "quote": "Her hold lasts until 10:05. From that moment, Kabir can claim B12.",
+    "start_offset": 1143,
+    "end_offset": 1209
+  },
+  {
+    "id": "ss-22",
+    "question": "What must a new password account verify?",
+    "expected_answer": "A six-digit code within five minutes.",
+    "answerable": true,
+    "expected_sources": [
+      "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md#L35"
+    ],
+    "split": "held_out",
+    "category": "factual",
+    "verification": "awaiting_human",
+    "reference": "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md",
+    "quote": "confirms a six-digit code within five minutes.",
+    "start_offset": 2202,
+    "end_offset": 2248
+  },
+  {
+    "id": "ss-23",
+    "question": "Does B12 being occupied block B12 in another workshop?",
+    "expected_answer": "No, the other workshop's seat is independent.",
+    "answerable": true,
+    "expected_sources": [
+      "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md#L41"
+    ],
+    "split": "held_out",
+    "category": "paraphrased",
+    "verification": "awaiting_human",
+    "reference": "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md",
+    "quote": "Seat B12 at another workshop is independent.",
+    "start_offset": 2809,
+    "end_offset": 2853
+  },
+  {
+    "id": "ss-24",
+    "question": "What happens to sessions after a password reset?",
+    "expected_answer": "Sign in again on every device.",
+    "answerable": true,
+    "expected_sources": [
+      "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md#L37"
+    ],
+    "split": "held_out",
+    "category": "conditional",
+    "verification": "awaiting_human",
+    "reference": "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md",
+    "quote": "After a reset, sign in again on every device.",
+    "start_offset": 2506,
+    "end_offset": 2551
+  },
+  {
+    "id": "ss-25",
+    "question": "Does retrying an old release affect a new holder?",
+    "expected_answer": "The new hold stays intact.",
+    "answerable": true,
+    "expected_sources": [
+      "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md#L54"
+    ],
+    "split": "held_out",
+    "category": "conditional",
+    "verification": "awaiting_human",
+    "reference": "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md",
+    "quote": "The retry leaves the new hold intact.",
+    "start_offset": 4355,
+    "end_offset": 4392
+  },
+  {
+    "id": "ss-26",
+    "question": "Are reservation transfers supported?",
+    "expected_answer": "Transfers are not implemented.",
+    "answerable": true,
+    "expected_sources": [
+      "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md#L63"
+    ],
+    "split": "held_out",
+    "category": "factual",
+    "verification": "awaiting_human",
+    "reference": "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md",
+    "quote": "real payment processing, organizer tools, transfers and waiting lists are not implemented.",
+    "start_offset": 5280,
+    "end_offset": 5370
+  },
+  {
+    "id": "ss-27",
+    "question": "Does a temporary hold guarantee a place?",
+    "expected_answer": "A hold gives time to decide; a booking means the seat is theirs.",
+    "answerable": true,
+    "expected_sources": [
+      "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md#L9"
+    ],
+    "split": "held_out",
+    "category": "paraphrased",
+    "verification": "awaiting_human",
+    "reference": "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md",
+    "quote": "A **hold** gives a student time to decide. A **booking** means the seat is theirs.",
+    "start_offset": 388,
+    "end_offset": 470
+  },
+  {
+    "id": "ss-28",
+    "question": "How many of 50 simultaneous last-seat requests succeed?",
+    "expected_answer": "One gets the hold and the other 49 receive an unavailable response.",
+    "answerable": true,
+    "expected_sources": [
+      "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md#L52"
+    ],
+    "split": "held_out",
+    "category": "conditional",
+    "verification": "awaiting_human",
+    "reference": "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md",
+    "quote": "One gets the hold. The other 49 get a clear unavailable response.",
+    "start_offset": 3924,
+    "end_offset": 3989
+  },
+  {
+    "id": "ss-29",
+    "question": "What is the minimum attendee age?",
+    "expected_answer": "The supplied requirements do not say.",
+    "answerable": false,
+    "expected_sources": [],
+    "split": "held_out",
+    "category": "unanswerable",
+    "verification": "awaiting_human",
+    "reference": "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md",
+    "quote": "",
+    "start_offset": null,
+    "end_offset": null
+  },
+  {
+    "id": "ss-30",
+    "question": "How many days ahead are workshops listed?",
+    "expected_answer": "The supplied requirements do not say.",
+    "answerable": false,
+    "expected_sources": [],
+    "split": "held_out",
+    "category": "unanswerable",
+    "verification": "awaiting_human",
+    "reference": "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md",
+    "quote": "",
+    "start_offset": null,
+    "end_offset": null
+  }
+]

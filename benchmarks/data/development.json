@@ -1,0 +1,314 @@
+[
+  {
+    "id": "ss-01",
+    "question": "How long does a seat hold last by default?",
+    "expected_answer": "Five minutes.",
+    "answerable": true,
+    "expected_sources": [
+      "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md#L43"
+    ],
+    "split": "development",
+    "category": "factual",
+    "verification": "awaiting_human",
+    "reference": "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md",
+    "quote": "Five minutes by default.",
+    "start_offset": 3032,
+    "end_offset": 3056
+  },
+  {
+    "id": "ss-02",
+    "question": "Can a student claim a seat while signed out?",
+    "expected_answer": "Students must sign in.",
+    "answerable": true,
+    "expected_sources": [
+      "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md#L27"
+    ],
+    "split": "development",
+    "category": "conditional",
+    "verification": "awaiting_human",
+    "reference": "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md",
+    "quote": "Students must sign in to hold a seat.",
+    "start_offset": 1538,
+    "end_offset": 1575
+  },
+  {
+    "id": "ss-03",
+    "question": "Does refreshing buy me more decision time?",
+    "expected_answer": "Refreshing preserves the same deadline.",
+    "answerable": true,
+    "expected_sources": [
+      "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md#L30"
+    ],
+    "split": "development",
+    "category": "paraphrased",
+    "verification": "awaiting_human",
+    "reference": "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md",
+    "quote": "Restore the same deadline after a refresh.",
+    "start_offset": 1980,
+    "end_offset": 2022
+  },
+  {
+    "id": "ss-04",
+    "question": "What does My bookings show?",
+    "expected_answer": "Confirmed seats, workshop details and booking references.",
+    "answerable": true,
+    "expected_sources": [
+      "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md#L31"
+    ],
+    "split": "development",
+    "category": "factual",
+    "verification": "awaiting_human",
+    "reference": "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md",
+    "quote": "Show the signed-in student’s confirmed seats, workshop details and booking references.",
+    "start_offset": 2041,
+    "end_offset": 2127
+  },
+  {
+    "id": "ss-05",
+    "question": "What if the browser shows time remaining when the deadline arrives?",
+    "expected_answer": "The hold has expired.",
+    "answerable": true,
+    "expected_sources": [
+      "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md#L43"
+    ],
+    "split": "development",
+    "category": "conditional",
+    "verification": "awaiting_human",
+    "reference": "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md",
+    "quote": "At the deadline the hold has expired, even if the browser still shows time left.",
+    "start_offset": 3164,
+    "end_offset": 3244
+  },
+  {
+    "id": "ss-06",
+    "question": "How can I switch seats while holding one?",
+    "expected_answer": "Release the hold to switch seats.",
+    "answerable": true,
+    "expected_sources": [
+      "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md#L42"
+    ],
+    "split": "development",
+    "category": "paraphrased",
+    "verification": "awaiting_human",
+    "reference": "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md",
+    "quote": "A student with a hold can release it to switch seats.",
+    "start_offset": 2896,
+    "end_offset": 2949
+  },
+  {
+    "id": "ss-07",
+    "question": "Who can confirm or release a hold?",
+    "expected_answer": "Only its holder.",
+    "answerable": true,
+    "expected_sources": [
+      "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md#L44"
+    ],
+    "split": "development",
+    "category": "factual",
+    "verification": "awaiting_human",
+    "reference": "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md",
+    "quote": "Only the holder can act.",
+    "start_offset": 3279,
+    "end_offset": 3303
+  },
+  {
+    "id": "ss-08",
+    "question": "Can a student book a different workshop after booking one?",
+    "expected_answer": "Yes.",
+    "answerable": true,
+    "expected_sources": [
+      "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md#L57"
+    ],
+    "split": "development",
+    "category": "conditional",
+    "verification": "awaiting_human",
+    "reference": "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md",
+    "quote": "It can still book the second workshop.",
+    "start_offset": 4885,
+    "end_offset": 4923
+  },
+  {
+    "id": "ss-09",
+    "question": "Can another student view my bookings?",
+    "expected_answer": "Each student can see only their own bookings.",
+    "answerable": true,
+    "expected_sources": [
+      "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md#L27"
+    ],
+    "split": "development",
+    "category": "paraphrased",
+    "verification": "awaiting_human",
+    "reference": "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md",
+    "quote": "Each student can see only their own bookings.",
+    "start_offset": 1576,
+    "end_offset": 1621
+  },
+  {
+    "id": "ss-10",
+    "question": "When does the hold start?",
+    "expected_answer": "When the server accepts it.",
+    "answerable": true,
+    "expected_sources": [
+      "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md#L43"
+    ],
+    "split": "development",
+    "category": "factual",
+    "verification": "awaiting_human",
+    "reference": "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md",
+    "quote": "The hold starts when the server accepts it.",
+    "start_offset": 3059,
+    "end_offset": 3102
+  },
+  {
+    "id": "ss-11",
+    "question": "Does Google sign-in require an extra email code?",
+    "expected_answer": "No.",
+    "answerable": true,
+    "expected_sources": [
+      "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md#L35"
+    ],
+    "split": "development",
+    "category": "conditional",
+    "verification": "awaiting_human",
+    "reference": "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md",
+    "quote": "Google users sign in through Google without a SlotSync password or extra email code.",
+    "start_offset": 2297,
+    "end_offset": 2381
+  },
+  {
+    "id": "ss-12",
+    "question": "If the booking response is lost, what does a confirmation retry return?",
+    "expected_answer": "The original booking reference.",
+    "answerable": true,
+    "expected_sources": [
+      "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md#L45"
+    ],
+    "split": "development",
+    "category": "paraphrased",
+    "verification": "awaiting_human",
+    "reference": "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md",
+    "quote": "repeating the confirmation returns the original reference, even after the original deadline.",
+    "start_offset": 3522,
+    "end_offset": 3614
+  },
+  {
+    "id": "ss-13",
+    "question": "What does the seat screen show for each seat?",
+    "expected_answer": "Its label and status in text.",
+    "answerable": true,
+    "expected_sources": [
+      "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md#L29"
+    ],
+    "split": "development",
+    "category": "factual",
+    "verification": "awaiting_human",
+    "reference": "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md",
+    "quote": "Show each seat’s label and status in text.",
+    "start_offset": 1737,
+    "end_offset": 1779
+  },
+  {
+    "id": "ss-14",
+    "question": "What happens to a cancelled booking's seat?",
+    "expected_answer": "It becomes available.",
+    "answerable": true,
+    "expected_sources": [
+      "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md#L42"
+    ],
+    "split": "development",
+    "category": "conditional",
+    "verification": "awaiting_human",
+    "reference": "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md",
+    "quote": "A confirmed booking can be cancelled, after which its seat becomes available.",
+    "start_offset": 2950,
+    "end_offset": 3027
+  },
+  {
+    "id": "ss-15",
+    "question": "Does checkout process real payments?",
+    "expected_answer": "Checkout is simulated.",
+    "answerable": true,
+    "expected_sources": [
+      "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md#L63"
+    ],
+    "split": "development",
+    "category": "factual",
+    "verification": "awaiting_human",
+    "reference": "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md",
+    "quote": "Checkout is simulated; real payment processing, organizer tools, transfers and waiting lists are not implemented.",
+    "start_offset": 5257,
+    "end_offset": 5370
+  },
+  {
+    "id": "ss-16",
+    "question": "Does signing in automatically reserve a seat?",
+    "expected_answer": "No.",
+    "answerable": true,
+    "expected_sources": [
+      "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md#L35"
+    ],
+    "split": "development",
+    "category": "paraphrased",
+    "verification": "awaiting_human",
+    "reference": "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md",
+    "quote": "Signing in never reserves a seat automatically.",
+    "start_offset": 2382,
+    "end_offset": 2429
+  },
+  {
+    "id": "ss-17",
+    "question": "What refreshments are served?",
+    "expected_answer": "The supplied requirements do not say.",
+    "answerable": false,
+    "expected_sources": [],
+    "split": "development",
+    "category": "unanswerable",
+    "verification": "awaiting_human",
+    "reference": "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md",
+    "quote": "",
+    "start_offset": null,
+    "end_offset": null
+  },
+  {
+    "id": "ss-18",
+    "question": "How many workshops may a college publish each semester?",
+    "expected_answer": "The supplied requirements do not say.",
+    "answerable": false,
+    "expected_sources": [],
+    "split": "development",
+    "category": "unanswerable",
+    "verification": "awaiting_human",
+    "reference": "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md",
+    "quote": "",
+    "start_offset": null,
+    "end_offset": null
+  },
+  {
+    "id": "ss-19",
+    "question": "Which room hosts the Git workshop?",
+    "expected_answer": "The supplied requirements do not say.",
+    "answerable": false,
+    "expected_sources": [],
+    "split": "development",
+    "category": "unanswerable",
+    "verification": "awaiting_human",
+    "reference": "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md",
+    "quote": "",
+    "start_offset": null,
+    "end_offset": null
+  },
+  {
+    "id": "ss-20",
+    "question": "What is the accessibility contact email?",
+    "expected_answer": "The supplied requirements do not say.",
+    "answerable": false,
+    "expected_sources": [],
+    "split": "development",
+    "category": "unanswerable",
+    "verification": "awaiting_human",
+    "reference": "https://github.com/sayyedmohdalsaf06-afk/SlotSync/blob/4845ee158d70f5a93f0f0a242c57f417b8bcf802/docs/PRD.md",
+    "quote": "",
+    "start_offset": null,
+    "end_offset": null
+  }
+]
